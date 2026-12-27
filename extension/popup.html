@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body { width: 300px; margin: 0; padding: 14px; font: 13px system-ui; background: #0b1024; color: #e5e7f5; }
+  input, select, button { width: 100%; box-sizing: border-box; margin: 4px 0; padding: 8px; border-radius: 8px; border: 1px solid #34407a; background: #151c3d; color: inherit; }
+  button { background: #6d5cf6; border: 0; cursor: pointer; font-weight: 600; }
+  button.stop { background: #dc2626; }
+  label.row { display: flex; gap: 6px; align-items: flex-start; margin: 6px 0; }
+  label.row input { width: auto; margin: 2px 0; }
+  canvas { width: 100%; height: 50px; }
+  .note { color: #fbbf24; min-height: 16px; }
+</style>
+<h3>MeetMind AI</h3>
+<form id="login">
+  <input id="apiUrl" type="url" value="http://localhost:8000" required />
+  <input id="email" type="email" placeholder="Email" required />
+  <input id="password" type="password" placeholder="Password" required />
+  <button>Log in</button>
+</form>
+<section id="setup" hidden>
+  <input id="title" placeholder="Title (optional)" />
+  <select id="language">
+    <option value="auto">Detect language</option>
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+  </select>
+  <label class="row"><input id="mic" type="checkbox" /> Include my microphone (for meetings)</label>
+  <label class="row"><input id="consent" type="checkbox" /> I have permission to record, and participants know.</label>
+  <button id="start">Start Listening</button>
+  <button id="logout" type="button">Log out</button>
+</section>
+<section id="live" hidden>
+  <strong style="color: #f87171">● Recording</strong> <span id="time">00:00</span>
+  <canvas id="wave" width="280" height="50"></canvas>
+  <button id="stop" class="stop">Stop Listening</button>
+</section>
+<div id="note" class="note"></div>
+<script type="module" src="popup.js"></script>

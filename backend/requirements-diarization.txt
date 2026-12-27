@@ -1,0 +1,2 @@
+# Optional speaker labels. Large download. Needs FFmpeg installed and a Hugging Face token.
+pyannote.audio>=4.0
